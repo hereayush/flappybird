@@ -1,0 +1,13 @@
+flappybirdv0:
+  env_id: FlappyBird-v0
+  use_lidar: false          # 12-dim observation, much easier to learn than lidar
+  epsilon_init: 1
+  epsilon_min: 0.01
+  epsilon_decay: 0.99995    # applied per STEP (reaches ~0.01 in ~92k steps)
+  replay_memory_size: 100000
+  mini_batch_size: 64
+  learning_starts: 1000     # fill buffer a bit before training
+  network_sync_rate: 500    # env steps between target-network syncs
+  alpha: 0.0003
+  gamma: 0.99
+  reward_threshold: 1000
